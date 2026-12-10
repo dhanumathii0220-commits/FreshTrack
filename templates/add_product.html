@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FreshTrack - Add Product</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>FreshTrack Admin</h1>
+    <p>Add New Product</p>
+</header>
+
+<main>
+    <section>
+        <h2>Product Details</h2>
+
+        <form action="/admin/add-product" method="POST">
+
+            <label>Product Name</label>
+            <input type="text" name="name" required>
+
+            <label>Category</label>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option>Fruits</option>
+                <option>Vegetables</option>
+                <option>Dairy</option>
+                <option>Bakery</option>
+                <option>Groceries</option>
+            </select>
+
+            <label>Price (₹)</label>
+            <input type="number" name="price" min="0.01" step="0.01" required>
+
+            <label>Initial Quantity</label>
+            <input type="number" name="quantity" min="0" required>
+
+            <label>Expiry Date</label>
+            <input type="date" name="expiry_date" required>
+
+            <button type="submit">Add Product</button>
+        </form>
+    </section>
+</main>
+
+</body>
+</html>
