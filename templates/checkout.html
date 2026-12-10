@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FreshTrack - Checkout</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>FreshTrack</h1>
+    <p>Complete Your Order</p>
+</header>
+
+<main>
+    <section>
+        <h2>Delivery Details</h2>
+
+        <form action="/checkout" method="POST">
+
+            <label>Customer Name</label>
+            <input type="text" name="name" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" name="phone" required>
+
+            <label>Delivery Address</label>
+            <textarea name="address" required></textarea>
+
+            <h3>Choose Order Type</h3>
+
+            <label>
+                <input type="radio" name="order_type"
+                       value="delivery" checked>
+                Home Delivery
+            </label>
+
+            <label>
+                <input type="radio" name="order_type"
+                       value="pickup">
+                Store Pickup
+            </label>
+
+            <button type="submit">Place Order</button>
+        </form>
+    </section>
+</main>
+
+</body>
+</html>
