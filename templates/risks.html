@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FreshTrack - Expiry Risk Analysis</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>FreshTrack</h1>
+    <p>Smart Expiry Risk Prediction</p>
+</header>
+
+<main>
+    <section>
+        <h2>Inventory Risk Report</h2>
+
+        {% for item in risks %}
+        <div class="product-card">
+            <h3>{{ item.name }}</h3>
+            <p>Remaining Quantity: {{ item.quantity }}</p>
+            <p>Expiry Date: {{ item.expiry_date }}</p>
+            <p>Risk Level: {{ item.risk }}</p>
+            <p>Suggested Action: {{ item.action }}</p>
+        </div>
+        {% else %}
+        <p>No risk reports available.</p>
+        {% endfor %}
+
+    </section>
+</main>
+
+</body>
+</html>
