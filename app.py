@@ -146,6 +146,93 @@ def logout():
     session.clear()
     return redirect("/")
 
+# -------- PRODUCT SHOPPING --------
+
+@app.route("/products")
+def products():
+    conn = get_db()
+    items = conn.execute(
+        "SELECT * FROM products ORDER BY name"
+    ).fetchall()
+    conn.close()
+
+    return render_template("products.html", products=items)
+
+
+# -------- ADD TO CART --------
+
+@app.route("/add-to-cart/<int:product_id>", methods=["POST"])
+def add_to_cart(product_id):
+    if "user_id" not in session:
+        return redirect("/login")
+
+    quantity = int(request.form.get("quantity", 1))
+
+    if quantity < 1:
+        flash("Invalid quantity.")
+        return redirect("/products")
+
+    conn = get_db()
+    product = conn.execute(
+        "SELECT * FROM products WHERE id=?",
+        (product_id,)
+    ).fetchone()
+    conn.close()
+
+    if not product or product["quantity"] < quantity:
+        flash("Insufficient stock.")
+        return redirect("/products")
+
+    cart_data = session.get("cart", {})
+    key = str(product_id)
+    cart_data[key] = cart_data.get(key, 0) + quantity
+
+    session["cart"] = cart_data
+
+    flash("Product added to cart.")
+    return redirect("/cart")
+
+
+# -------- VIEW CART --------
+
+@app.route("/cart")
+def cart():
+    if "user_id" not in session:
+        return redirect("/login")
+
+    cart_data = session.get("cart", {})
+    cart_items = []
+    total = 0
+
+    conn = get_db()
+
+    for product_id, quantity in cart_data.items():
+        product = conn.execute(
+            "SELECT * FROM products WHERE id=?",
+            (product_id,)
+        ).fetchone()
+
+        if product:
+            subtotal = product["price"] * quantity
+
+            cart_items.append({
+                "id": product["id"],
+                "name": product["name"],
+                "price": product["price"],
+                "quantity": quantity,
+                "subtotal": subtotal
+            })
+
+            total += subtotal
+
+    conn.close()
+
+    return render_template(
+        "cart.html",
+        cart_items=cart_items,
+        total=total
+    )
+
 
 if __name__ == "__main__":
     init_db()
