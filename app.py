@@ -21,21 +21,4 @@ def home():
                 padding: 25px;
                 margin: 15px auto;
                 max-width: 450px;
-                border-radius: 12px;
-            }
-        </style>
-    </head>
-    <body>
-        <h1>FreshTrack</h1>
-        <p>Smart Perishable Inventory Management</p>
-        <div class="card">
-            <h2>Welcome!</h2>
-            <p>Online Shopping | In-Store Sales | Home Delivery</p>
-            <p>Smart Expiry Tracking and Inventory Management</p>
-        </div>
-    </body>
-    </html>
-    """)
-
-if __name__ == "__main__":
-    app.run(debug=True)
+                border-radius: 
