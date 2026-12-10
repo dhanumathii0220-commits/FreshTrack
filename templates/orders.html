@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FreshTrack - My Orders</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>FreshTrack</h1>
+    <p>Track Your Orders</p>
+</header>
+
+<main>
+    <section>
+        <h2>My Orders</h2>
+
+        {% for order in orders %}
+        <div class="product-card">
+            <h3>Order #{{ order.id }}</h3>
+            <p>Total: ₹{{ order.total }}</p>
+            <p>Order Type: {{ order.order_type }}</p>
+            <p>Status: {{ order.status }}</p>
+            <p>Date: {{ order.created_at }}</p>
+        </div>
+        {% else %}
+        <p>You have no orders yet.</p>
+        {% endfor %}
+    </section>
+</main>
+
+</body>
+</html>
