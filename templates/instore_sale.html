@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FreshTrack - In Store Sales</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>FreshTrack</h1>
+    <p>In-Store Sales Management</p>
+</header>
+
+<main>
+    <section>
+        <h2>Record Store Sale</h2>
+
+        <form action="/admin/instore" method="POST">
+
+            <label>Product Name</label>
+            <input type="text" name="product_name" required>
+
+            <label>Quantity Sold</label>
+            <input type="number" name="quantity" min="1" required>
+
+            <label>Sale Amount (₹)</label>
+            <input type="number" name="amount" min="0.01" step="0.01" required>
+
+            <button type="submit">Record Sale</button>
+
+        </form>
+    </section>
+</main>
+
+</body>
+</html>
